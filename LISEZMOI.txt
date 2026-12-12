@@ -1,0 +1,39 @@
+BIP RUNNER SUR NETLIFY
+======================
+
+Les comptes ont besoin du petit serveur (dossier netlify). Mettre seulement
+le fichier index.html en ligne ne suffit pas.
+
+MÉTHODE CONSEILLÉE : avec GitHub, tout dans le navigateur
+1. Décompressez le fichier zip sur votre ordinateur.
+2. Sur github.com : créez un compte, puis « New repository » (ex. bip-runner).
+3. Cliquez « uploading an existing file » et glissez TOUT LE CONTENU du dossier
+   bip-runner (netlify, public, netlify.toml, package.json). Puis « Commit changes ».
+4. Sur app.netlify.com : « Add new project » > « Import an existing project »
+   > GitHub > choisissez le dépôt > « Deploy ».
+   Les réglages sont lus dans netlify.toml, ne changez rien.
+
+RÉSERVER LE COMPTE CAP-Game (à faire absolument)
+1. Sur Netlify : Project configuration > Environment variables > Add a variable.
+   Nom    : ADMIN_PASSWORD
+   Valeur : le mot de passe que vous voulez pour CAP-Game (6 caractères minimum)
+2. Deploys > Trigger deploy > Deploy project.
+3. Sur le jeu, pseudo CAP-Game + ce mot de passe > « Créer le compte ».
+Sans cette variable, personne ne peut créer CAP-Game.
+
+VÉRIFIER
+Ouvrez le jeu : le tableau « Classement » doit dire « Aucun joueur pour
+l'instant ». Créez un compte, puis connectez-vous depuis un autre appareil.
+
+AUTRE MÉTHODE (si Node.js est installé), dans le dossier bip-runner :
+   npm install
+   npx netlify-cli deploy --prod
+
+À SAVOIR
+- Les comptes de l'ancienne version (Claude) ne sont pas transférés.
+- Pièces, objets achetés et réglages restent dans le navigateur, comme avant,
+  et repartent de zéro sur la nouvelle adresse.
+- Les scores sont envoyés par le navigateur : un joueur doué en informatique
+  peut tricher.
+- L'offre gratuite de Netlify a un quota mensuel (300 crédits). Une mise en
+  ligne en production en coûte 15.
